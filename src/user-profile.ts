@@ -21,6 +21,5 @@ class UserProfile {
 
 const user1 = new UserProfile("John", "Doe", "john.doe@example.com")
 const user2 = new UserProfile("Jane", "Doe", "jane.doe@example.com")
-console.log(user1.fullName)
+
 user1.fullName = "Nur Alarm"
-console.log(user1)

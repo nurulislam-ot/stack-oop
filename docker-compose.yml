@@ -1,0 +1,23 @@
+services:
+  api:
+    build: .
+    ports:
+      - 2021:2021
+    volumes:
+      - .:/app
+    env_file:
+      - ./.env
+    depends_on:
+      - postgres
+  postgres:
+    image: postgres:16-alpine
+    ports:
+      - 5432:5432
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: trust
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+    volumes:
+      - database:/var/lib/postgresql/data
+volumes:
+  database:
